@@ -110,7 +110,7 @@ Complete_OAuth/
    | `CORS_ORIGINS` | Comma-separated list of allowed CORS origins | `http://localhost:3000,http://localhost:5173` |
    | `REDIS_HOST` | Redis server hostname | `localhost` |
    | `REDIS_PORT` | Redis server port | `6379` |
-   | `REDIRECT_URI` | OAuth callback URL | `http://localhost:8000/auth/callback` |
+   | `REDIRECT_URI` | OAuth callback URL (**required**) | `http://localhost:8000/auth/callback` |
    | `GOOGLE_CLIENT_ID` | Google OAuth client ID | — |
    | `GOOGLE_CLIENT_SECRET` | Google OAuth client secret | — |
    | `GITHUB_CLIENT_ID` | GitHub OAuth client ID | — |
