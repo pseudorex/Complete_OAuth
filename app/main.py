@@ -1,3 +1,4 @@
+import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.sessions import SessionMiddleware
@@ -11,13 +12,8 @@ load_dotenv()
 app = FastAPI()
 
 # ----- CORS CONFIG -----
-origins = [
-    "*"   # Allow all origins (for testing)
-    # Later, you can restrict:
-    # "http://localhost:3000",
-    # "http://localhost:5173",
-    # "https://your-flutter-web-app.com",
-]
+raw_origins = os.getenv("CORS_ORIGINS", "http://localhost:3000,http://localhost:5173")
+origins = [origin.strip() for origin in raw_origins.split(",") if origin.strip()]
 
 app.add_middleware(
     CORSMiddleware,
@@ -28,7 +24,10 @@ app.add_middleware(
 )
 
 # ----- SESSION MIDDLEWARE (OAuth) -----
-app.add_middleware(SessionMiddleware, secret_key="fssvsdvadvdv")
+session_secret = os.getenv("SESSION_SECRET_KEY")
+if not session_secret:
+    raise RuntimeError("SESSION_SECRET_KEY environment variable is not set")
+app.add_middleware(SessionMiddleware, secret_key=session_secret)
 
 # ----- CREATE DATABASE TABLES -----
 Base.metadata.create_all(bind=engine)

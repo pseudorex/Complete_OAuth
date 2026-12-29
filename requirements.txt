@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+alembic
+psycopg2-binary
+python-dotenv
+python-multipart
+pydantic
+authlib
+httpx
+itsdangerous
+redis
+cloudinary
+python-jose[cryptography]
+passlib[bcrypt]
