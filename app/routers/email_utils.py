@@ -6,6 +6,7 @@ import os
 # Load environment variables
 load_dotenv()
 
+
 def send_verification_email(email_to: str, token: str):
     try:
         # Your verification link (adjust domain later for production)
@@ -13,9 +14,9 @@ def send_verification_email(email_to: str, token: str):
 
         # Create the email
         msg = EmailMessage()
-        msg['Subject'] = 'Verify Your Email - Hackmates'
-        msg['From'] = os.getenv("EMAIL_FROM")
-        msg['To'] = email_to
+        msg["Subject"] = "Verify Your Email - Hackmates"
+        msg["From"] = os.getenv("EMAIL_FROM")
+        msg["To"] = email_to
         msg.set_content(
             f"Hi!\n\nClick the link below to verify your email address:\n\n{verification_link}\n\n"
             "If you didn’t request this, you can ignore this message."

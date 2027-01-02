@@ -2,6 +2,7 @@ from passlib.context import CryptContext
 
 bcrypt_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
+
 class Hash:
     @staticmethod
     def hash(password: str):

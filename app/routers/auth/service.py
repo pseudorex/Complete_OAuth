@@ -20,7 +20,6 @@ from .config import REDIRECT_URI, SECRET_KEY, ALGORITHM
 
 
 class AuthService:
-
     # ------------------------ CREATE USER ------------------------
     @staticmethod
     async def create_user(req, db: Session):
@@ -37,7 +36,7 @@ class AuthService:
             hashed_password=Hash.hash(req.password),
             is_active=True,
             is_verified=False,
-            phone_number=req.phone_number
+            phone_number=req.phone_number,
         )
 
         db.add(user)
@@ -58,13 +57,15 @@ class AuthService:
             raise HTTPException(status_code=401, detail="Invalid username or password")
 
         if not user.is_verified:
-            raise HTTPException(status_code=403, detail="Please verify your email first.")
+            raise HTTPException(
+                status_code=403, detail="Please verify your email first."
+            )
 
         token = create_access_token(
             username=user.username,
             user_id=user.id,
             role=user.role,
-            expires_delta=timedelta(minutes=30)
+            expires_delta=timedelta(minutes=30),
         )
 
         session_token = str(uuid.uuid4())
@@ -95,7 +96,7 @@ class AuthService:
                 username=user.username,
                 user_id=user.id,
                 role=user.role,
-                expires_delta=timedelta(minutes=30)
+                expires_delta=timedelta(minutes=30),
             )
 
             session_token = str(uuid.uuid4())
@@ -104,7 +105,7 @@ class AuthService:
             return {
                 "message": "Email verified!",
                 "access_token": session_token,
-                "token_type": "redis"
+                "token_type": "redis",
             }
 
         except jwt.ExpiredSignatureError:
@@ -127,7 +128,6 @@ class AuthService:
     # ------------------------ FIXED OAUTH CALLBACK ------------------------
     @staticmethod
     async def oauth_callback(request: Request, db: Session):
-
         # -------- Detect provider --------
         is_google = "google" in str(request.url)
 
@@ -157,7 +157,7 @@ class AuthService:
             try:
                 upload = cloudinary.uploader.upload(picture_url)
                 cloud_image_url = upload["secure_url"]
-            except:
+            except Exception:
                 pass
 
         # -------- Create or update user --------
@@ -173,7 +173,7 @@ class AuthService:
                 is_active=True,
                 is_verified=True,
                 phone_number="",
-                profile_image=cloud_image_url
+                profile_image=cloud_image_url,
             )
             db.add(user)
             db.commit()
@@ -188,7 +188,7 @@ class AuthService:
             username=user.username,
             user_id=user.id,
             role=user.role,
-            expires_delta=timedelta(minutes=30)
+            expires_delta=timedelta(minutes=30),
         )
 
         session_key = str(uuid.uuid4())
@@ -197,7 +197,7 @@ class AuthService:
             "id": user.id,
             "name": user.username,
             "email": user.email,
-            "photoUrl": user.profile_image
+            "photoUrl": user.profile_image,
         }
 
         redis_client.set(f"user_token:{session_key}", jwt_token, ex=120)
@@ -219,6 +219,7 @@ class AuthService:
             """
 
         return HTMLResponse(content=html_page)
+
     # ------------------------ LOGOUT ------------------------
     @staticmethod
     async def logout(current_user):

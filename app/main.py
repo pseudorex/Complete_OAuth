@@ -32,10 +32,12 @@ app.add_middleware(SessionMiddleware, secret_key=session_secret)
 # ----- CREATE DATABASE TABLES -----
 Base.metadata.create_all(bind=engine)
 
+
 # ----- HEALTH CHECK -----
 @app.get("/healthy")
 async def check_healthy():
     return {"status": "Healthy"}
+
 
 # ----- ROUTES -----
 app.include_router(router)

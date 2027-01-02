@@ -1,6 +1,7 @@
 from .jwt_utils import create_email_verification_token
 from routers.email_utils import send_verification_email
 
+
 class EmailService:
     @staticmethod
     def send_verification(user):
